@@ -1,0 +1,10 @@
+john,1234
+maria,pass1
+nick,letmein
+susan,password
+george,pass123
+alex,abc123
+lisa,123456
+dimitris,qwerty
+nina,pass999
+sofia,hello123
