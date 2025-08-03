@@ -16,7 +16,7 @@ public class LOginRegisterApp {
 class LoginFrame extends JFrame{
 	
 	private JTextField usernameField;
-	private JTextField passwordField;
+	private JPasswordField passwordField;
 	
 	public LoginFrame() {
 		setTitle("Userlogin/register");
@@ -30,7 +30,7 @@ class LoginFrame extends JFrame{
 		userPanel.add(usernameField);
 		
 		userPanel.add(new JLabel("password"));
-		passwordField = new JTextField();
+		passwordField = new JPasswordField();
 		userPanel.add(passwordField);
 		
 		JButton loginButton = new JButton("Login");
@@ -41,7 +41,7 @@ class LoginFrame extends JFrame{
 		
 		
 		loginButton.addActionListener(e->handleLogin());
-		registerButton.addActionListener(e->handleRegister);
+		registerButton.addActionListener(e->handleRegister());
 		
 		add(userPanel);
 		setVisible(true);
@@ -54,15 +54,30 @@ class LoginFrame extends JFrame{
 		
 		if(UserManager.validateuser(username, password)) {
 			// na emfanish hmnyma epithxous sundeshw
-		   //na treksi to programa thw isotimias 
-		
+		    
+			JOptionPane.showMessageDialog(this,"Login successful!launching...");
+			dispose();//kleinh to palio parathiro
+			
+		//na treksi to programa thw isotimias
+			new CurrencyCorverter();//emfanizei to gui thw isotimias
 		}else {
 		 //na emfanizei mynhhma apetixe
+			JOptionPane.showMessageDialog(this,"invalid credentials ","error",JOptionPane.ERROR_MESSAGE);
 		}
 	}
 	
+	
+	
 	private void handleRegister() {
+		String username =usernameField.getText();
+		String password = new String(passwordField.getPassword());
 		
+		if (UserManager.registerUser(username, password)) {
+			JOptionPane.showMessageDialog(this,"succesful register!");
+			
+		}else {
+			JOptionPane.showMessageDialog(this,"username taken","error",JOptionPane.ERROR_MESSAGE);
+		}
 	}
 	
 	

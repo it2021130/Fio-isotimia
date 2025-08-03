@@ -8,3 +8,4 @@ lisa,123456
 dimitris,qwerty
 nina,pass999
 sofia,hello123
+fio,1234
